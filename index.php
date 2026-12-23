@@ -4,7 +4,8 @@
 // Main entry point of the application
 // ===================================
 
-session_start();
+require_once __DIR__ . '/helpers/security.php';
+start_secure_session();
 
 // Protection: login required
 if (!isset($_SESSION['login'])) {

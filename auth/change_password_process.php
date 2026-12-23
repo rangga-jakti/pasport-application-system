@@ -1,11 +1,17 @@
 <?php
-session_start();
+require_once __DIR__ . '/../helpers/security.php';
+start_secure_session();
 require '../config/database.php';
 
 // Ensure user is logged in
 if (!isset($_SESSION['login'])) {
     header("Location: login.php");
     exit;
+}
+
+if (!csrf_is_valid($_POST['csrf_token'] ?? null)) {
+    http_response_code(403);
+    die('Invalid form token.');
 }
 
 $user_id = $_SESSION['user_id'];
@@ -54,6 +60,7 @@ $stmt->execute($params);
 /* ===============================
    FORCE LOGOUT
 ================================ */
+$_SESSION = [];
 session_destroy();
 header("Location: change_password_success.php");
 exit;

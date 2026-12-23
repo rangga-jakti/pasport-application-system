@@ -1,5 +1,6 @@
 <?php
-session_start();
+require_once __DIR__ . '/../helpers/security.php';
+start_secure_session();
 require '../config/database.php';
 
 // If already logged in, redirect to dashboard
@@ -22,6 +23,9 @@ if (isset($_GET['logout']) && $_GET['logout'] === 'success') {
 // LOGIN PROCESS
 // ===============================
 if (isset($_POST['login'])) {
+    if (!csrf_is_valid($_POST['csrf_token'] ?? null)) {
+        $error = 'Invalid form token. Please try again.';
+    } else {
     $username = trim($_POST['username']);
     $password = trim($_POST['password']);
 
@@ -49,9 +53,12 @@ if (isset($_POST['login'])) {
             $_SESSION['username'] = $user['username'];
             $_SESSION['role']     = 'admin';
 
+            session_regenerate_id(true);
+            $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
             header("Location: ../index.php");
             exit;
         }
+    }
     }
 }
 ?>
@@ -90,6 +97,7 @@ if (isset($_POST['login'])) {
                 <?php endif; ?>
 
                 <form method="POST">
+                    <?= csrf_field() ?>
                     <div class="mb-3">
                         <label class="form-label">Username</label>
                         <input
