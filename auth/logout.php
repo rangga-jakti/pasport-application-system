@@ -1,5 +1,6 @@
 <?php
-session_start();
+require_once __DIR__ . '/../helpers/security.php';
+start_secure_session();
 
 // If not logged in, redirect to login page
 if (!isset($_SESSION['login'])) {

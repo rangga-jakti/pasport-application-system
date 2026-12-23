@@ -1,149 +1,47 @@
 # Passport Application System
 
-An internal administrative web system that simulates the end-to-end passport application workflow.
+An internal administrative web system that simulates the passport application workflow. Authenticated staff enter and process application data; applicants do not use this system directly. All data is dummy data for learning and portfolio purposes.
 
-Built with native PHP and MySQL, this project focuses on backend system design, process-driven workflows, and administrative state management, rather than public user interaction.
+## Features
 
-This system is designed for learning, demonstration, and portfolio purposes, with emphasis on real-world backend architecture.
+- Admin login, logout, and account update (`auth/`)
+- Application registration and queue handling (`application.php`, `processing.php`)
+- Re-registration and document status validation (`re_registration.php`, `pending_re_registration.php`, `edit_document.php`, `rejected_documents.php`)
+- Reports with PDF export (`reports.php`, `export_report_pdf.php`)
+- Shared layout and helpers (`layouts/`, `base/`, `helpers/`)
 
----
+## Security notes
 
-## System Context
+- Passwords are verified with `password_verify` against `password_hash` values.
+- Login regenerates the session id and rotates the CSRF token.
+- Login and account update forms require a CSRF token.
+- Sessions use HttpOnly and SameSite=Lax cookies, with Secure on HTTPS.
+- `helpers/security.php` also provides tested PDF, JPG, and PNG upload validation and random stored names for future upload handlers. The current document pages record document status and do not accept file uploads.
+- Never commit `config/database.php`, real credentials, or applicant documents.
 
-This application represents an internal service system used by authorized administrative staff.
+## Quick start
 
-Applicants do not interact directly with this system.
-All application data is entered, processed, and managed by authenticated admins, reflecting real-world government or enterprise service workflows.
+1. Install PHP and MySQL, for example with XAMPP.
+2. Run `composer install`.
+3. Create the MySQL database `uas_paspor`.
+4. Create local `config/database.php` with your own connection settings. It is ignored by Git.
+5. Serve the project with Apache (for example XAMPP, at `http://localhost/passport-application-system`) or run `php -S localhost:8000`.
 
----
+## Tests
 
-## Overview
+```bash
+php tests/security_helpers_test.php
+```
 
-The system manages a multi-stage passport application lifecycle, including:
+CI lints every PHP file and runs the security helper tests.
 
-- Initial data registration
-- Re-registration and document validation
-- Queue number assignment
-- Processing and payment simulation
-- Administrative reporting
-- Each stage is handled as a distinct backend process, mirroring real administrative operations.
+## License
 
----
-
-## Core Features
-
-- Admin-only authentication using PHP sessions
-- Structured, multi-stage application workflow
-- Re-registration & document validation (approve / reject)
-- Automatic queue number generation
-- Processing and payment simulation
-- Administrative dashboard with live status indicators
-- PDF report generation
-- Clean and functional UI using Bootstrap
-
----
-
-## Application Flow
-
-1. Applicant registration
-2. Re-registration & document validation
-3. Queue assignment
-4. Processing & payment
-5. Administrative reporting
-
-Each stage is clearly separated to reflect real-world administrative systems.
-
----
-
-## Architecture Overview
-
-The backend is structured with clear separation of concerns:
-Request
--> Controller / Handler
--> Business Logic (Service)
--> Data Access (Repository / Query Layer)
-
-This design allows the system to remain portable across backend stacks (e.g. PHP, Python, Node.js) with minimal conceptual changes.
-
----
-
-## Technology Stack
-
-- PHP (Native)
-- MySQL
-- Bootstrap 5
-- DomPDF
-- Apache (XAMPP)
-
----
-
-## Installation
-
-1. Clone the repository
-2. Place the project inside `htdocs` (XAMPP)
-3. Create MySQL database: `uas_paspor`
-4. Configure database connection in `config/database.php`
-5. Run Apache & MySQL
-6. Open browser: http://localhost/passport-application-system
-
----
-
-## Project Structure
-
-assets/   - CSS & JS files  
-auth/     - Authentication modules  
-config/   - Database configuration  
-helpers/  - Helper functions  
-layouts/  - Layout templates  
-sandbox/  - Experimental scripts
-
----
-
-## Sandbox
-
-The `sandbox/` directory contains experimental and testing scripts
-used during development (e.g. hashing tests, PDF rendering tests).
-These files are not part of the main application flow.
-
----
-
-## Scope & Limitations
-
-✔ Internal administrative system
-✔ Admin authentication & access control
-✔ Backend-driven workflow management
-
-✖ Public user registration
-✖ Applicant self-service portal
-✖ Online document submission by applicants
-
-A separate public-facing self-service application can be developed to handle applicant-side interactions.
-
----
-
-## Purpose
-
-This project is built as an academic and portfolio project to demonstrate:
-
-- Backend system design
-- Process-oriented workflows
-- Session-based authentication
-- Database-driven state handling
-- Separation of concerns in backend architecture
-
----
-
-## Disclaimer
-
-This project is an academic simulation.  
-All data used in this system is dummy data and does not represent real individuals or services.
-
----
+MIT. See [LICENSE](LICENSE).
 
 ## Author
 
-**Mirangga Jakti**  
-Aspiring Software Engineer with a focus on backend development and system design.
+Mirangga Jakti
 
 - GitHub: https://github.com/rangga-jakti
-- LinkedIn: https://www.linkedin.com/in/mirangga-jakti-8b0a69334/
+- LinkedIn: https://www.linkedin.com/in/mirangga-jakti/

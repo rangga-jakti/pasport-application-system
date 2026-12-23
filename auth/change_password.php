@@ -1,5 +1,6 @@
 <?php
-session_start();
+require_once __DIR__ . '/../helpers/security.php';
+start_secure_session();
 
 // Ensure user is logged in
 if (!isset($_SESSION['login'])) {
@@ -29,6 +30,7 @@ if (!isset($_SESSION['login'])) {
                 <form method="POST"
                     action="change_password_process.php"
                     onsubmit="return confirm('Are you sure you want to save these changes? You will be logged out after this.')">
+                    <?= csrf_field() ?>
 
                     <!-- NEW USERNAME -->
                     <div class="mb-3">
